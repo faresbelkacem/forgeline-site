@@ -1,0 +1,52 @@
+[
+  {
+    "name": "home",
+    "label": "Home",
+    "caption": "What needs Lea now: questions first, then what is running and what it costs today."
+  },
+  {
+    "name": "question",
+    "label": "A question",
+    "caption": "Forgeline is unsure what a request means, so it asks before it plans."
+  },
+  {
+    "name": "plan",
+    "label": "Plan approval",
+    "caption": "A plan to read section by section; nothing is built until Lea approves it."
+  },
+  {
+    "name": "building",
+    "label": "Building",
+    "caption": "A request being built: its steps, what happened so far, and every agent run behind it."
+  },
+  {
+    "name": "release",
+    "label": "Release",
+    "caption": "The release report: what went out, what was checked, who decided and how to undo it."
+  },
+  {
+    "name": "undo",
+    "label": "Undo",
+    "caption": "A problem after release: Forgeline asks whether to undo the change, retry, fix or set it aside."
+  },
+  {
+    "name": "agent-run",
+    "label": "Agent run",
+    "caption": "One agent run: the conversation with the model, the time it took and what it cost."
+  },
+  {
+    "name": "spending",
+    "label": "Spending",
+    "caption": "Which model each role uses, its price, the rules no change can break and the monthly limit."
+  },
+  {
+    "name": "lessons",
+    "label": "Lessons",
+    "caption": "Lessons the agents follow word for word in future work: proposed, accepted by a person, retired when no longer true."
+  },
+  {
+    "name": "scores",
+    "label": "Scores",
+    "caption": "How well the factory works: for each role and model, the share of requests that went through by itself."
+  }
+]

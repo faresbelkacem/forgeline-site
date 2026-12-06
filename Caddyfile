@@ -11,18 +11,18 @@
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
-		X-Frame-Options DENY
+		X-Frame-Options SAMEORIGIN
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
-		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-GZ5jSUtoQERnVQZRPrqJ7NAHKZdjCISjR6aqfX3mGMc='; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'sha256-fGJVc4KOUj7Ypfg2NZ3wgeVzJuLgoTJm4qNpGG7Qs4I='; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
 		-Server
 	}
 
 	@html path / /index.html
 	header @html Cache-Control "public, max-age=300, must-revalidate"
 
-	@static path /assets/* /site/*
+	@static path /assets/* /site/* /console/*
 	header @static Cache-Control "public, max-age=604800"
 
-	@hidden path /Dockerfile /Caddyfile /README.md /.git/* /.dockerignore
+	@hidden path /Dockerfile /Caddyfile /README.md /.git/* /.dockerignore /wrangler.jsonc /placeholder/* /HANDOFF.md /.gitignore
 	respond @hidden 404
 }
