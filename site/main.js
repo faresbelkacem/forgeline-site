@@ -201,3 +201,38 @@
     });
   });
 })();
+
+// Scroll: blocks come in from below and go out upward, tied to the scroll position.
+(function () {
+  if (!document.documentElement.classList.contains('motion')) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll(
+    'main .wrap > *, .hero-copy, .decider-card'
+  )).filter(function (el) { return !el.classList.contains('hero-in'); });
+  els.forEach(function (el) { el.classList.add('fx'); });
+  var vh = window.innerHeight;
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(x) { return 1 - Math.pow(1 - x, 3); }
+  var ticking = false;
+  function update() {
+    ticking = false;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var r = el.getBoundingClientRect();
+      // Untransformed position: undo the shift applied last frame.
+      var shift = parseFloat(el.style.getPropertyValue('--y')) || 0;
+      var top = r.top - shift, bottom = r.bottom - shift;
+      var enter = ease(clamp((vh - top) / (vh * 0.28)));      // 0 below the screen, 1 once a quarter in
+      var leave = clamp((vh * 0.22 - bottom) / (vh * 0.22));   // 0 on screen, 1 once its end has gone up
+      var o = Math.min(enter, 1 - leave);
+      var y = (1 - enter) * 56 - leave * 40;
+      var sc = 1 - leave * 0.04;
+      el.style.setProperty('--o', o.toFixed(3));
+      el.style.setProperty('--y', y.toFixed(1) + 'px');
+      el.style.setProperty('--s', sc.toFixed(4));
+    }
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', function () { vh = window.innerHeight; request(); });
+  update();
+})();

@@ -257,7 +257,6 @@ h3 { font-size: 18px; }
 .guard-group:first-child { margin-top: 0; }
 .guards p { margin-top: 4px; color: var(--ink-2); }
 .shot-tall img { max-height: 640px; object-fit: cover; object-position: top; }
-@media (min-width: 960px) { .shot-tall { position: sticky; top: 24px; } }
 
 /* Proof */
 .proof-grid { display: grid; gap: 40px; align-items: start; }
@@ -412,7 +411,7 @@ h3 { font-size: 18px; }
 @media (min-width: 960px) {
   .lesson-view.is-tabs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
   .lesson-view.is-tabs .lesson-list { display: grid; gap: 4px; }
-  .lesson-view.is-tabs .lesson-panel { display: none; position: sticky; top: 96px; min-height: 360px; padding: 40px; }
+  .lesson-view.is-tabs .lesson-panel { display: none; min-height: 360px; padding: 40px; }
   .lesson-view.is-tabs .lesson-panel.on { display: block; animation: lesson-in 260ms var(--ease); }
   .lesson-list [role="tab"] {
     display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: baseline; text-align: left;
@@ -440,8 +439,6 @@ h3 { font-size: 18px; }
 .foot-top { color: var(--ink-2); font-size: 15px; }
 @media (max-width: 599px) { .closing { padding: 72px 0; } .hero { padding: 48px 0 72px; } }
 
-.motion .reveal { opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
-.motion .reveal.is-in { opacity: 1; transform: none; }
 /* The diagram draws itself: each step fades in, then the arrow out of it is traced */
 .motion .diagram .st { opacity: 0; transform: translateY(6px); transform-box: fill-box; transition: opacity 420ms var(--ease), transform 420ms var(--ease); transition-delay: calc(var(--i) * 90ms + 120ms); }
 .motion .diagram.is-in .st { opacity: 1; transform: none; }
@@ -478,4 +475,7 @@ h3 { font-size: 18px; }
 .diagram.arch.z-host .st[data-zone="host"], .diagram.arch.z-guest .st[data-zone="guest"], .diagram.arch.z-gh .st[data-zone="gh"],
 .motion .diagram.arch.is-in.z-host .st[data-zone="host"], .motion .diagram.arch.is-in.z-guest .st[data-zone="guest"], .motion .diagram.arch.is-in.z-gh .st[data-zone="gh"] { opacity: 1; }
 .diagram.arch.z-host .zone[data-zone="host"], .diagram.arch.z-guest .zone[data-zone="guest"], .diagram.arch.z-gh .zone[data-zone="gh"] { opacity: 1; stroke: var(--ink-3); }
-@media (prefers-reduced-motion: reduce) { 
+/* Scroll: each block arrives from below as it enters the screen and fades away upward as
+   it leaves, following the scroll (main.js sets --o, --y and --s). Nothing moves without
+   scrolling, and nothing moves at all when the reader asks for less motion. */
+.motion .fx { opacity: var(--o, 1); transform: translate3d(0, var(--y, 0px), 0) scale(var(--s, 1)); transform-origin: 50% 0; will-change: opacity, transform; }
