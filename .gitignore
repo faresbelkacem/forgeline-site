@@ -1,3 +1,4 @@
 checks/*.png
 .wrangler/
 dist/
+HANDOFF.md

@@ -2,4 +2,9 @@
 README.md
 Dockerfile
 .dockerignore
-checks/
+HANDOFF.md
+build.sh
+wrangler.jsonc
+placeholder/
+dist/
+LICENSE
